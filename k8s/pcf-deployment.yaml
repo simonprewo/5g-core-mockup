@@ -1,19 +1,19 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: udm
+  name: pcf
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: udm
+      app: pcf
   template:
     metadata:
       labels:
-        app: udm
+        app: pcf
     spec:
       containers:
-        - name: udm
+        - name: pcf
           image: nginx:1.27-alpine
           ports:
             - containerPort: 80
@@ -27,19 +27,6 @@ spec:
             - -c
             - |
               cat <<EOF >/usr/share/nginx/html/index.html
-              {Hello, I am service UDM with pod id ${POD_ID}}
+              {Hello, I am service PCF with pod id ${POD_ID}}
               EOF
               nginx -g 'daemon off;'
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: udm
-spec:
-  selector:
-    app: udm
-  ports:
-    - port: 80
-      targetPort: 80
-      protocol: TCP
-  type: ClusterIP
